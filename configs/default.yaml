@@ -1,0 +1,72 @@
+scene: 'cat'
+bounce: 2
+
+# dataset config
+dataset:
+  N: 128
+  H: 128
+  SPP: 256
+  batch_size: 32768
+dataset_reload: 1
+
+
+# validation config
+val_spp: 128
+val_seed: 3
+check_val: 1
+val_length: 1
+
+
+# optimization config
+learning_rate: 5e-4
+gradient_clip_val: 5
+
+
+# model config
+model:
+  xo:
+    C: 128
+    D: 4
+    K: 32
+    act: ReLU
+    encode:
+      _type: Grid1D
+      init_sigma: 0.1
+      N: 32
+      C: 8
+
+  wo:
+    C: 128
+    D: 4
+    K: 32
+    act: ReLU
+    encode:
+      _type: Grid1D
+      init_sigma: 0.1
+      N: 32
+      C: 8
+
+  albedo:
+    C: 128
+    D: 2
+    act: ReLU
+
+  encode_xi:
+    _type: 'Triplane'
+    init_sigma: 0.1
+    N: 64
+    C: 8
+
+  encode_wi:
+      _type: 'GridCube'
+      init_sigma: 0.1
+      N: 32
+      C: 8
+
+  encode_xo:
+      _type: 'GridCube'
+      init_sigma: 0.1
+      N: 32
+      C: 8
+
+
